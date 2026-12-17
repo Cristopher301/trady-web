@@ -1,0 +1,169 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>TradySignal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1e6bff">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Trady">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+
+:root{--bg:#f3f6fc;--sf:#fff;--tx:#0f1b33;--mu:#5d6c8a;--bd:#dce5f4;--bl:#1e6bff;--bs:#e7f0ff;--rd:#e5383b;--rs:#ffecec;--gr:#e9eff9}
+[data-t=dark]{--bg:#0a1020;--sf:#111a2f;--tx:#e9eefc;--mu:#8d9dc0;--bd:#233252;--bl:#4a8bff;--bs:#15294f;--rd:#ff5c61;--rs:#3b1822;--gr:#1a2745}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}.app{display:grid;grid-template-rows:auto auto 1fr auto;height:100vh;gap:10px;padding:10px 14px}
+header,.bar,.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px}
+header{display:flex;align-items:center;gap:12px;padding:8px 14px}header img{width:36px;height:36px;border-radius:8px}
+h1{font-size:20px;margin:0;letter-spacing:.5px}h1 b{color:var(--bl)}h1 i{color:var(--rd);font-style:normal}.sp{flex:1}
+.ib{border:1px solid var(--bd);background:var(--sf);border-radius:8px;padding:5px 10px}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 12px;flex-wrap:wrap}
+.chip,.tf button{border:1px solid var(--bd);background:var(--sf);border-radius:20px;padding:5px 12px}.tf{display:flex;gap:4px}.tf button{border-radius:8px}
+.on{background:var(--bl)!important;border-color:var(--bl)!important;color:#fff!important}
+.badge{border:1.5px solid var(--rd);color:var(--rd);background:var(--rs);border-radius:20px;padding:5px 12px;font-weight:700;font-size:12px}
+main{display:grid;grid-template-columns:1fr 320px;gap:10px;min-height:0}.card{display:flex;flex-direction:column;min-height:0;padding:10px}
+.ch{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.ch b{font-size:17px}#px{font-size:20px;font-weight:700}.mu{color:var(--mu);font-size:12px}
+#wrap{position:relative;flex:1;min-height:0;margin-top:6px}#cv{position:absolute;inset:0;width:100%;height:100%}
+#al{position:absolute;top:8px;left:10px;border-radius:12px;padding:10px 14px;border:2px solid;background:var(--sf);box-shadow:0 6px 20px #0003;z-index:6}
+#al.call{border-color:var(--bl)}#al.put{border-color:var(--rd)}#al b{font-size:18px}#al.call b{color:var(--bl)}#al.put b{color:var(--rd)}
+#trady{position:absolute;left:0;top:0;width:120px;height:132px;transition:transform 1.8s cubic-bezier(.45,.05,.25,1);z-index:5;cursor:pointer;filter:drop-shadow(0 5px 8px #0004)}
+#trady.gc{filter:drop-shadow(0 0 14px #1e6bff)}#trady.gp{filter:drop-shadow(0 0 14px #e5383b)}
+.bob{animation:bob 2.6s ease-in-out infinite}.run .bob{animation:run .35s ease-in-out infinite}.jump .bob{animation:jump .6s ease-in-out 4}
+.tail{transform-box:view-box;transform-origin:150px 170px;animation:wag 2.2s ease-in-out infinite}.eye{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}
+.tear,.spk{opacity:0}.sad .tear,.happy .spk{opacity:1}
+@keyframes bob{50%{transform:translateY(-3px)}}@keyframes run{0%,100%{transform:rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes jump{40%{transform:translateY(-22px)}}@keyframes wag{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}@keyframes bl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#bub{position:absolute;left:84px;bottom:116px;width:max-content;max-width:250px;background:#fff;color:#111;padding:8px 12px;border-radius:14px;font-weight:600;box-shadow:0 4px 14px #0004;opacity:0;transform:scale(.9);transition:.25s;pointer-events:none}
+#bub.show{opacity:1;transform:none}#bub.below{bottom:auto;top:118px}#bub.left{left:auto;right:84px}
+.side{display:flex;flex-direction:column;gap:8px}#ll{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.li{border:1px solid var(--bd);border-radius:10px;padding:7px 10px}.li.w{border-color:var(--bl);background:var(--bs)}.li.l{border-color:var(--rd);background:var(--rs)}
+.li .t{display:flex;gap:8px;align-items:center}.pill{margin-left:auto;font-weight:700;font-size:12px}.pill.CALL{color:var(--bl)}.pill.PUT{color:var(--rd)}
+.sum{background:var(--bs);border-radius:10px;padding:8px 10px;font-size:13px}
+footer{display:flex;gap:18px;font-size:12px;color:var(--mu);padding:0 4px}
+#md{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20}#md.o{display:flex}
+#md .bx{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px;width:380px;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+label{display:flex;justify-content:space-between;align-items:center}.sw{width:42px;height:22px;accent-color:var(--bl)}
+
+.app{padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))}
+.tvbox{position:absolute;inset:0;border-radius:8px;overflow:hidden}.scan{gap:8px}.sh{font-weight:800;letter-spacing:.5px}.kv{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}
+.kv input{width:90px;text-align:right}.seg{display:flex;gap:4px}.seg button{flex:1;border:1px solid var(--bd);background:var(--sf);border-radius:8px;padding:6px}
+.go{border:0;border-radius:12px;padding:14px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--bl),#6d28d9);box-shadow:0 6px 18px #1e6bff55}
+.verd{border-radius:12px;padding:10px;font-weight:800;font-size:18px;text-align:center}.verd.LONG{background:var(--bs);color:var(--bl);border:2px solid var(--bl)}
+.verd.SHORT{background:var(--rs);color:var(--rd);border:2px solid var(--rd)}.verd.WAIT{background:var(--gr);color:var(--mu)}
+.chk{font-size:12px;display:grid;gap:2px}.ok{color:var(--bl)}.no{color:var(--rd)}.sc{overflow:auto}
+@media(max-width:900px){.app{height:auto;min-height:100vh}main{grid-template-columns:1fr}.card{min-height:0}#wrap{flex:none;height:58vh;min-height:360px}#ll{max-height:280px}header .mu{display:none}}
+</style></head><body><div class="app">
+<header><img src="icon.svg" alt=""><h1><b>TRADY</b><i>SIGNAL</i></h1><span class="sp"></span><span id="clk" class="mu"></span><button class="ib" id="gear">⚙ Ajustes</button></header>
+<div class="bar"><span id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></span><span class="tf" id="tfs"><button class="on">M1</button><button>M5</button><button>M15</button><button>M30</button><button>H1</button></span><span class="sp"></span><span class="badge">⚠ SOLO ALERTAS (SIN AUTO-TRADING)</span></div>
+<main><section class="card"><div id="wrap"><div class="tvbox" id="tv"></div>
+<div id="trady"><div id="bub"></div><div class="fl"><div class="bob"><svg viewBox="0 0 200 220" width="120" height="132">
+<g class="tail"><path d="M148 182C190 180 196 140 176 128C170 124 164 132 170 138C180 150 174 166 146 168Z" fill="#1b1e28"/></g>
+<ellipse cx="100" cy="168" rx="46" ry="42" fill="#1b1e28"/><ellipse cx="100" cy="178" rx="26" ry="26" fill="#262a38"/>
+<ellipse cx="76" cy="208" rx="17" ry="11" fill="#1b1e28"/><ellipse cx="124" cy="208" rx="17" ry="11" fill="#1b1e28"/>
+<path d="M42 84C30 40 50 20 76 44C82 50 84 60 84 66Z" fill="#20232f"/><path d="M52 74C46 52 56 40 70 52C74 58 74 64 74 68Z" fill="#ff8fb1" opacity=".75"/>
+<path d="M158 84C170 40 150 20 124 44C118 50 116 60 116 66Z" fill="#20232f"/><path d="M148 74C154 52 144 40 130 52C126 58 126 64 126 68Z" fill="#ff8fb1" opacity=".75"/>
+<ellipse cx="100" cy="106" rx="64" ry="54" fill="#20232f"/><ellipse cx="100" cy="88" rx="40" ry="16" fill="#2a2e3d" opacity=".6"/>
+<path id="hb" d="M38 84Q100 62 162 84L162 97Q100 75 38 97Z" fill="#1e6bff"/><circle cx="100" cy="80" r="9" fill="#fff"/><path d="M95 83l4-5 3 3 4-6" stroke="#e5383b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="eye"><circle cx="72" cy="114" r="18" fill="#f5b82e"/><ellipse cx="72" cy="115" rx="9" ry="14" fill="#0b0b0f"/><circle cx="66" cy="107" r="5" fill="#fff"/><circle cx="78" cy="122" r="2.5" fill="#fff"/></g>
+<g class="eye"><circle cx="128" cy="114" r="18" fill="#f5b82e"/><ellipse cx="128" cy="115" rx="9" ry="14" fill="#0b0b0f"/><circle cx="122" cy="107" r="5" fill="#fff"/><circle cx="134" cy="122" r="2.5" fill="#fff"/></g>
+<ellipse cx="54" cy="136" rx="9" ry="5" fill="#ff8fb1" opacity=".35"/><ellipse cx="146" cy="136" rx="9" ry="5" fill="#ff8fb1" opacity=".35"/>
+<path d="M94 130Q100 127 106 130Q103 137 100 138Q97 137 94 130Z" fill="#ff7fa8"/><path d="M100 138Q94 146 88 141M100 138Q106 146 112 141" stroke="#e8e8ee" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M50 130L22 124M50 136L22 140M150 130L178 124M150 136L178 140" stroke="#cfd3dc" stroke-width="1.6" opacity=".8"/>
+<path class="tear" d="M52 134Q48 144 52 148Q57 144 52 134Z" fill="#6ab7ff"/><path class="spk" d="M30 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM170 62l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#f5b82e"/>
+</svg></div></div></div></div></section>
+<aside class="side"><div class="card scan"><div class="sh">🐾 TRADY · BUSCAR ENTRADA</div>
+<div class="kv"><span>Activo</span><b id="sa">EUR/USD</b></div><div class="kv"><span>Gráfico / Expiración</span><b>M1 · 1 min</b></div>
+<div class="kv"><span>Monto ($)</span><input class="ib" id="amt" type="number" min="1" value="1"></div><div class="kv"><span>Tu capital ($)</span><input class="ib" id="cap" type="number" min="1" value="100"></div>
+<div class="mu">Duración de la búsqueda</div><div class="seg" id="dur"><button class="on">1 MIN</button><button>2 MIN</button><button>3 MIN</button></div>
+<button class="go" id="go">🔍 BUSCAR ENTRADA</button><button class="ib" id="all">Escanear todos los activos</button><div class="mu" id="st"></div><div id="res"></div></div>
+<div class="card" style="flex:1"><b>REGISTRO DE SEÑALES</b><div id="ll" style="margin-top:8px"></div><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="ib" id="exC">⬇ CSV</button><button class="ib" id="exJ">⬇ JSON</button><button class="ib" id="bt">📊 Backtest del activo</button></div><div class="mu" id="btr" style="margin-top:6px"></div></div>
+<div class="sum" id="sum"></div></aside></main>
+<footer><span id="fd"></span><span class="sp"></span><span>No es asesoría financiera · La mayoría pierde en binarias · Opera primero en demo</span></footer></div>
+<div id="md"><div class="bx"><b>Ajustes</b>
+<div class="mu">Clave de Twelve Data (se guarda solo en este dispositivo)</div><input id="sKey" class="ib" type="password" placeholder="Pega tu clave aquí" autocomplete="off">
+<label>Pago del bróker (%)<input id="sPay" class="ib" type="number" min="50" max="100" style="width:80px"></label>
+<label>Modo oscuro<input class="sw" type="checkbox" id="sDark"></label><label>Trady habla<input class="sw" type="checkbox" id="sTalk"></label>
+<label>Solo ventanas de alta liquidez<input class="sw" type="checkbox" id="sFil"></label>
+<label>Tu nombre<input id="sName" class="ib" placeholder="Cris" style="width:150px"></label><label>Color de la diadema<input type="color" id="sCol" value="#1e6bff"></label>
+<div class="mu">Tus frases para Trady (una por línea; {n} = tu nombre)</div><textarea id="sPh" class="ib" rows="4" style="width:100%"></textarea>
+<button class="ib" id="bTest">🔔 Probar a Trady</button><button class="ib" id="bClose">Cerrar</button></div></div>
+<script>
+const $=s=>document.querySelector(s),pick=a=>a[Math.random()*a.length|0],cl=(v,a,b)=>Math.max(a,Math.min(b,v)),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const store={g(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PAIRS=['EUR/USD','GBP/USD','USD/JPY','EUR/JPY','AUD/USD','USD/CAD'],MINATR={'USD/JPY':1.2,'EUR/JPY':1.2,'AUD/USD':.7,'GBP/USD':.9},pip=p=>p.includes('JPY')?.01:.0001,minAtr=p=>MINATR[p]||.8;
+const S={pair:'EUR/USD',tf:'M1',dur:1,busy:false,stop:false,entry:0,key:store.g('key',''),pay:store.g('pay',85),talk:store.g('talk',true),name:store.g('name',''),custom:store.g('phr',[]),sess:store.g('sess',true),dark:store.g('dark',matchMedia('(prefers-color-scheme: dark)').matches),log:store.g('log',[])};
+const P={greet:['¡Qué onda, chaval! Listos para leer el gráfico','Bienvenido, turcudo','¿Qué onda? ¿Cuál vamos a analizar?'],
+wait:['Todo tranquilo, mae. Mejor esperar la señal limpia.','Sin señal por ahora, chele. Aguantá, no hay que ser ansioso.','Mirá el M5 antes de entrar, mae: no vayás contra la tendencia.','Acordate: monto fijo y nada de martingala, mae.','¿Qué me dice Elon Musk?','¿Qué te estoy diciendo? ¿No estás viendo?','Andás remando en seco, {n}. Esperá la señal.'],
+up:['¡Oe, va a subir, prepárate!','¡Siuuuu, subió!','Dale baboso, comprar','Gogogo {n}','Métele, métele','¡Dale mente, mae! Zona limpia para evaluar entrada'],
+dn:['¡Oe, va a bajar la mierda!','Jajaja, se cayó','Dale {n}, vender','Métele, métele','¡Dale mente, mae! Zona limpia para evaluar entrada'],
+fast:['¡Va rápido, mae! Ojo ahí','Métele, métele'],gone:['¡Se te fue, perro! Esperá la próxima vela'],
+win:['¡Cabal, {n}! Esa salió limpia.','¿Qué te dije, mae? Hacéme caso.','¡Siuuuu!'],loss:['Se dio la contraria, chele. Respirá y no vayás a querer recuperar de una.','¡Seas diaverga! ¿Cómo vas a hacer eso?','Andás remando en seco, {n}. Pausá un rato.'],closed:['Fuera de horario, chavalo. Descansá la vista un rato.']};
+const pool=()=>[...P.wait,...S.custom];
+//ENGINE
+const ema=(a,n)=>{const k=2/(n+1),o=[];a.forEach((v,i)=>o.push(i?o[i-1]+k*(v-o[i-1]):v));return o};
+const rsi=(c,n)=>{const a=1/n,o=Array(c.length).fill(NaN);let g=0,l=0;for(let i=1;i<c.length;i++){const d=c[i]-c[i-1],G=Math.max(d,0),L=Math.max(-d,0);if(i==1){g=G;l=L}else{g+=a*(G-g);l+=a*(L-l)}if(i>=n)o[i]=l===0?100:100-100/(1+g/l)}return o};
+const atr=(C,n)=>{const a=1/n,o=Array(C.length).fill(NaN);let t=0;for(let i=1;i<C.length;i++){const x=C[i],tr=Math.max(x.h-x.l,Math.abs(x.h-C[i-1].c),Math.abs(x.l-C[i-1].c));t=i==1?tr:t+a*(tr-t);if(i>=n)o[i]=t}return o};
+function rs(C,m){const s=m*60,o=[];let u=null;for(const x of C){const b=Math.floor(x.t/s)*s;if(!u||u.t!==b){u={t:b,e:b+s,o:x.o,h:x.h,l:x.l,c:x.c};o.push(u)}else{u.h=Math.max(u.h,x.h);u.l=Math.min(u.l,x.l);u.c=x.c}}return o}
+function prep(C){const c=C.map(x=>x.c),mk=m=>{const B=rs(C,m),q=B.map(x=>x.c);return{B,e20:ema(q,20),e50:ema(q,50)}};return{C,e20:ema(c,20),rsi:rsi(c,7),atr:atr(C,14),b5:mk(5),b15:mk(15)}}
+const lc=(B,t)=>{let a=0,b=B.length-1,r=-1;while(a<=b){const m=a+b>>1;if(B[m].e<=t){r=m;a=m+1}else b=m-1}return r};
+function evalAt(P,i,pair){const x=P.C[i],t=x.t,a=P.atr[i],pp=pip(pair);if(isNaN(a)||isNaN(P.rsi[i]))return null;const i5=lc(P.b5.B,t),i15=lc(P.b15.B,t);if(i5<55||i15<20)return null;
+ const f5=P.b5.e20[i5],s5=P.b5.e50[i5],f15=P.b15.e20[i15],s15=P.b15.e50[i15],tr=f5>s5&&x.c>s5?'UP':f5<s5&&x.c<s5?'DOWN':null,up=tr==='UP',body=Math.abs(x.c-x.o),wick=up?Math.min(x.o,x.c)-x.l:x.h-Math.max(x.o,x.c),rr=[P.rsi[i-1],P.rsi[i]],e=P.e20[i],T=!!tr;
+ const ch=[{k:`Volatilidad: ATR ${(a/pp).toFixed(1)}p (mín ${minAtr(pair)}p)`,ok:a/pp>=minAtr(pair)},{k:'Tendencia M5 definida (EMA20/EMA50 y precio)',ok:T},{k:'M15 no contradice la tendencia',ok:T&&(up?f15>=s15:f15<=s15)},{k:'EMA20 de M5 con pendiente a favor',ok:T&&(up?f5>P.b5.e20[i5-2]:f5<P.b5.e20[i5-2])},
+ {k:'Pullback a la EMA20 de M1',ok:T&&(up?x.l<=e+.3*a:x.h>=e-.3*a)},{k:`RSI(7) ${P.rsi[i].toFixed(0)} en zona (${up?'<30':'>70'})`,ok:T&&(up?Math.min(...rr)<30:Math.max(...rr)>70)},{k:'Mecha de rechazo ≥50% del cuerpo',ok:T&&wick>=.5*body&&wick>=.25*a}];
+ return{dir:T&&ch.every(c=>c.ok)?(up?'LONG':'SHORT'):null,checks:ch}}
+const wil=(w,n)=>{if(!n)return[0,1];const z=1.96,p=w/n,d=1+z*z/n,c=p+z*z/(2*n),a=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[(c-a)/d,(c+a)/d]};
+function inSess(t){const d=new Date(t*1000),w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();return w>0&&w<6&&((m>=480&&m<600)||(m>=810&&m<930))}
+//ENDENGINE
+// ---- Datos
+const cred=n=>{const d=new Date().toISOString().slice(0,10),c=store.g('cred',{d,n:0});if(c.d!==d){c.d=d;c.n=0}c.n+=n||0;store.s('cred',c);$('#fd').textContent=`Créditos hoy: ${c.n}/800 · Datos: Twelve Data`};
+async function candles(p,n=1000){if(!S.key)throw new Error('Falta tu clave de Twelve Data (⚙ Ajustes)');cred(1);const r=await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(p)}&interval=1min&outputsize=${n}&timezone=UTC&order=asc&apikey=${encodeURIComponent(S.key)}`),j=await r.json();
+ if(j.status==='error'||!j.values)throw new Error(j.message||'sin datos');return j.values.map(v=>({t:Date.parse(v.datetime.replace(' ','T')+'Z')/1000,o:+v.open,h:+v.high,l:+v.low,c:+v.close}))}
+async function analyze(p){const C=await candles(p),i=C.length-1;let warn='',r=null;if(C[i].t!==Math.floor(Date.now()/60000)*60)warn='Datos atrasados (última vela '+new Date(C[i].t*1000).toISOString().slice(11,16)+' UTC)';
+ else{r=evalAt(prep(C),i,p);if(!r)warn='Pocos datos para analizar';else if(S.sess){const ok=inSess(C[i].t);r.checks.unshift({ok,k:'Ventana de alta liquidez (Londres/NY)'});if(!ok)r.dir=null}}return{p,r,warn,price:C[i].c,entry:C[i].t+60}}
+// ---- Trady
+const T=$('#trady'),B=$('#bub');let tx=0,face=false,hide;
+function say(t,ms=8000){if(!S.talk)return;B.textContent=t.replace(/\{n\}/g,S.name||'chavalo');B.classList.add('show');clearTimeout(hide);hide=setTimeout(()=>B.classList.remove('show'),ms)}
+const mood=(c,ms)=>{T.classList.add(c);setTimeout(()=>T.classList.remove(c),ms)};
+function go(f){const w=$('#wrap'),W=w.clientWidth,H=w.clientHeight,nx=cl(f*(W-130),4,W-130);if(Math.abs(nx-tx)>8){face=nx<tx;T.classList.add('run');clearTimeout(T._r);T._r=setTimeout(()=>T.classList.remove('run'),1800)}tx=nx;T.querySelector('.fl').style.transform=face?'scaleX(-1)':'';T.style.transform=`translate(${nx}px,${Math.max(0,H-140)}px)`;B.classList.toggle('left',nx>W-300)}
+T.onclick=()=>{say(pick(pool()));go(Math.random())};
+let aud;function beep(f){try{aud=aud||new(window.AudioContext||webkitAudioContext)();const o=aud.createOscillator(),g=aud.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(aud.destination);o.start();o.stop(aud.currentTime+.25)}catch(e){}}
+// ---- Buscar entrada
+function render(a){const r=a.r,d=r&&r.dir,t=d==='LONG'?'LONG ▲ COMPRAR (CALL)':d==='SHORT'?'SHORT ▼ VENDER (PUT)':'ESPERAR',am=+$('#amt').value,cp=+$('#cap').value;
+ $('#res').innerHTML=`<div class="verd ${d||'WAIT'}">${t}</div><div class="mu" style="text-align:center">${esc(a.p)} @ ${a.price}${d?' · <b id="cd"></b>':''}</div>`+(a.warn?`<div class="no">⚠ ${esc(a.warn)}</div>`:'')+(d&&cp&&am>cp*.02?`<div class="no">⚠ Monto mayor al 2% de tu capital: riesgo alto.</div>`:'')+(r?`<div class="chk">${r.checks.map(c=>`<span class="${c.ok?'ok':'no'}">${c.ok?'✔':'✖'} ${esc(c.k)}</span>`).join('')}</div>`:'')}
+function renderAll(out){$('#res').innerHTML='<div class="chk">'+out.map(o=>`<span class="${o.r&&o.r.dir?(o.r.dir==='LONG'?'ok':'no'):''}"><b>${o.p}</b>: ${o.warn?'⚠ '+esc(o.warn):o.r&&o.r.dir?o.r.dir+' ▶':'esperar ('+o.r.checks.filter(c=>c.ok).length+'/'+o.r.checks.length+' filtros)'}</span>`).join('')+'</div>'}
+function hit(a){const d=a.r.dir,L=d==='LONG';S.entry=a.entry;S.log.unshift({id:a.p+a.entry,t:Date.now(),pair:a.p,dir:L?'BUY':'SELL',price:a.price,entry:a.entry,res:'PENDIENTE'});S.log=S.log.slice(0,200);store.s('log',S.log);rl();
+ beep(L?880:440);navigator.vibrate&&navigator.vibrate([200,100,200]);go(L?.1:.85);mood('jump',2500);T.classList.remove('gc','gp');T.classList.add(L?'gc':'gp');setTimeout(()=>T.classList.remove('gc','gp'),60000);
+ say(`${pick(L?P.up:P.dn)} · ${L?'BUY':'SELL'} ${a.p} @ ${a.price}`,12000);setTimeout(()=>audit(a),(a.entry+63)*1000-Date.now())}
+async function audit(a){try{const C=await candles(a.p,6),x=C.find(v=>v.t===a.entry),e=S.log.find(l=>l.id===a.p+a.entry);if(!x||!e)return;const L=e.dir==='BUY',pp=(L?x.c-x.o:x.o-x.c)/pip(a.p);e.res=pp>0?'GANADA':pp<0?'PERDIDA':'EMPATE';e.pips=pp.toFixed(1);store.s('log',S.log);rl();
+ if(pp>0){say(pick(P.win));mood('happy',3500)}else if(pp<0){say(pick(P.loss));mood('sad',4000)}}catch(e){}}
+async function run(pairs){if(S.busy){S.stop=true;return}S.busy=true;S.stop=false;$('#go').textContent='⏹ DETENER';aud=aud||null;beep(1);say('Buscando entrada… no te me vayás, {n}',6000);
+ try{for(let m=0;m<S.dur&&!S.stop;m++){const sec=Date.now()/1000%60,w=sec<56?56-sec:sec<58.5?0:116-sec;
+  for(let k=Math.ceil(w);k>0&&!S.stop;k--){$('#st').textContent=`Analizo el cierre de vela en ${k} s… (${m+1}/${S.dur})`;await sleep(1000)}if(S.stop)break;
+  $('#st').textContent='Analizando…';const out=await Promise.all(pairs.map(p=>analyze(p).catch(e=>({p,warn:e.message,price:'-',r:null})))),h=out.find(o=>o.r&&o.r.dir);
+  pairs.length===1?render(out[0]):(renderAll(out),h&&render(h));if(h){hit(h);break}if(m===S.dur-1)say(pick(P.wait))}}
+ catch(e){$('#res').innerHTML=`<div class="no">⚠ ${esc(e.message)}</div>`}finally{S.busy=false;$('#go').textContent='🔍 BUSCAR ENTRADA';$('#st').textContent=''}}
+async function backtest(){const o=$('#btr');o.textContent='Calculando… (usa ~5000 velas)';try{const C=await candles(S.pair,5000),P=prep(C),be=1/(1+S.pay/100);let w=0,l=0,d=0,sw=0,sl=0,last=-9;
+ for(let i=700;i<C.length-1;i++){if(i-last<3)continue;const r=evalAt(P,i,S.pair);if(!r||!r.dir)continue;last=i;const q=C[i+1],L=r.dir==='LONG',win=L?q.c>q.o:q.c<q.o,lose=L?q.c<q.o:q.c>q.o;if(win)w++;else if(lose)l++;else d++;if(inSess(C[i].t)){if(win)sw++;else if(lose)sl++}}
+ const n=w+l,[a,b]=wil(w,n),dias=((C[C.length-1].t-C[700].t)/86400).toFixed(1),v=n<30?'Muy pocas señales: no concluyente':a>be?'Posible ventaja (confirma con más datos)':b<be?'Esta estrategia PIERDE dinero aquí':'Sin evidencia de ventaja';
+ o.innerHTML=`<b>${S.pair}</b>, ${dias} días: ${n} señales, ${w} ganadas / ${l} perdidas (${d} empates).<br>Acierto: <b>${n?(100*w/n).toFixed(1):'n/d'}%</b> · equilibrio ${(be*100).toFixed(1)}% · IC95% ${(a*100).toFixed(0)}–${(b*100).toFixed(0)}%<br>En ventanas de liquidez: ${sw+sl?sw+'/'+(sw+sl):'sin señales'}<br><b>${v}</b><br>Ojo: el pasado no garantiza el futuro.`}catch(e){o.textContent='⚠ '+e.message}}
+function rl(){const t=new Date().toDateString();let w=0,l=0;$('#ll').innerHTML=S.log.map(r=>{if(new Date(r.t).toDateString()===t){if(r.res==='GANADA')w++;if(r.res==='PERDIDA')l++}const L=r.dir==='BUY',c=r.res==='GANADA'?'w':r.res==='PERDIDA'?'l':'';
+ return `<div class="li ${c}"><div class="t"><span class="mu">${new Date(r.t).toTimeString().slice(0,8)}</span><b>${esc(r.pair)}</b><span class="pill ${L?'CALL':'PUT'}">${L?'BUY ▲ LONG':'SELL ▼ SHORT'} · M1</span></div><div>${r.res==='GANADA'?'✔ GANADA '+r.pips+'p':r.res==='PERDIDA'?'✖ PERDIDA '+r.pips+'p':r.res==='EMPATE'?'＝ EMPATE':'⏳ '+r.res}</div></div>`}).join('')||'<div class="mu">Aún no hay señales. Esperar también es operar bien.</div>';
+ $('#sum').innerHTML=`Hoy: <b>${w}</b> ganadas / <b>${l}</b> perdidas · Acierto: <b>${w+l?Math.round(100*w/(w+l))+'%':'n/d'}</b> (equilibrio ${(100/(1+S.pay/100)).toFixed(1)}%)`}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+// ---- TradingView
+function tv(){const b=$('#tv');b.innerHTML='';const w=document.createElement('div');w.className='tradingview-widget-container';w.style.cssText='height:100%;width:100%';const d=document.createElement('div');d.className='tradingview-widget-container__widget';d.style.cssText='height:100%;width:100%';w.appendChild(d);
+ const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';s.async=true;s.text=JSON.stringify({autosize:true,symbol:'FX:'+S.pair.replace('/',''),interval:{M1:'1',M5:'5',M15:'15',M30:'30',H1:'60'}[S.tf],timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'Etc/UTC',theme:S.dark?'dark':'light',style:'1',locale:'es',allow_symbol_change:false,studies:['RSI@tv-basicstudies']});w.appendChild(s);b.appendChild(w)}
+const theme=d=>{S.dark=d;document.documentElement.dataset.t=d?'dark':'light';$('#sDark').checked=d;store.s('dark',d);tv()};
+function chips(){const c=$('#chips');PAIRS.forEach(p=>{const b=document.createElement('button');b.className='chip'+(p===S.pair?' on':'');b.textContent=p;b.onclick=()=>{S.pair=p;$('#sa').textContent=p;[...c.children].forEach(x=>x.classList.toggle('on',x===b));tv()};c.appendChild(b)})}
+$('#tfs').onclick=e=>{if(e.target.tagName!=='BUTTON')return;S.tf=e.target.textContent;[...$('#tfs').children].forEach(x=>x.classList.toggle('on',x===e.target));tv()};
+$('#dur').onclick=e=>{if(e.target.tagName!=='BUTTON')return;S.dur=parseInt(e.target.textContent);[...$('#dur').children].forEach(x=>x.classList.toggle('on',x===e.target))};
+$('#go').onclick=()=>run([S.pair]);$('#all').onclick=()=>run(PAIRS);$('#bt').onclick=backtest;
+$('#exC').onclick=()=>dl('trady_log.csv','hora,activo,direccion,precio,resultado,pips\n'+S.log.map(r=>[new Date(r.t).toISOString(),r.pair,r.dir,r.price,r.res,r.pips||''].join(',')).join('\n'),'text/csv');$('#exJ').onclick=()=>dl('trady_log.json',JSON.stringify(S.log,null,1),'application/json');
+// ---- Ajustes
+$('#gear').onclick=()=>$('#md').classList.add('o');$('#bClose').onclick=()=>$('#md').classList.remove('o');$('#sDark').onchange=e=>theme(e.target.checked);
+$('#sTalk').onchange=e=>{S.talk=e.target.checked;store.s('talk',S.talk)};$('#sFil').onchange=e=>{S.sess=e.target.checked;store.s('sess',S.sess)};
+$('#sKey').oninput=e=>{S.key=e.target.value.trim();store.s('key',S.key)};$('#sPay').oninput=e=>{S.pay=+e.target.value||85;store.s('pay',S.pay);rl()};
+$('#sName').oninput=e=>{S.name=e.target.value.trim();store.s('name',S.name)};$('#sPh').oninput=e=>{S.custom=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);store.s('phr',S.custom)};
+$('#sCol').oninput=e=>{$('#hb').setAttribute('fill',e.target.value);store.s('hb',e.target.value)};$('#bTest').onclick=()=>{$('#md').classList.remove('o');say(pick(P.up)+' · (prueba)',9000);mood('jump',2500);go(Math.random())};
+$('#sKey').value=S.key;$('#sPay').value=S.pay;$('#sTalk').checked=S.talk;$('#sFil').checked=S.sess;$('#sName').value=S.name;$('#sPh').value=S.custom.join('\n');const hb=store.g('hb','#1e6bff');$('#sCol').value=hb;$('#hb').setAttribute('fill',hb);
+setInterval(()=>{const d=new Date(),o=-d.getTimezoneOffset()/60;$('#clk').textContent=d.toTimeString().slice(0,8)+' UTC'+(o>=0?'+':'')+o;const r=S.entry-Date.now()/1000,c=$('#cd');if(c)c.textContent=r>0?`Entra en ${Math.ceil(r)} s (apertura de vela)`:`¡YA! En curso · expira en ${Math.max(0,Math.ceil(60+r))} s`},500);
+setInterval(()=>{if(!S.busy&&Math.random()<.5){go(Math.random());if(Math.random()<.6)say(pick(pool()))}},16000);
+addEventListener('resize',()=>go(tx/Math.max(1,$('#wrap').clientWidth-130)));
+cred(0);chips();theme(S.dark);rl();setTimeout(()=>{go(.5);say(pick(P.greet),9000);if(!S.key)say('Pegá tu clave de Twelve Data en ⚙ Ajustes para poder buscar entradas, {n}',12000)},600);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
